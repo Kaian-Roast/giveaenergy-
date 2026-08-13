@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp cổ vũ ✨</title>
+<style>
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card {
+    position: relative;
+    width: min(88vw, 520px);
+    margin: auto;
+    text-align: center;
+}
+h1{
+  margin:0 0 18px; font-size:clamp(30px,8vw,48px);
+  color:#d66b85;
+}
+.message{
+  color:#765b64; font-size:clamp(18px,4.5vw,24px);
+  line-height:1.7; font-weight:600;
+}
+.highlight{color:#d68a38}
+.sparkle{
+  position:absolute; pointer-events:none;
+  animation:twinkle 1.8s infinite ease-in-out;
+}
+.flower{
+  position:absolute; z-index:1; font-size:clamp(24px,7vw,48px);
+  animation:float 7s linear infinite;
+  user-select:none;
+}
+@keyframes twinkle{
+  0%,100%{transform:scale(.5) rotate(0deg);opacity:.25}
+  50%{transform:scale(1.25) rotate(20deg);opacity:1}
+}
+@keyframes float{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(-15vh) rotate(360deg);opacity:0}
+}
+.footer{margin-top:24px;color:#c47b8e;font-size:15px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>✨ Cố lên nhé! ✨</h1>
+  <div class="message">
+    Ngày làm việc thật <span class="highlight">năng suất</span> 🌻<br>
+    Làm hết mình, nhưng nhớ nghỉ ngơi đúng lúc nhé 🌸<br>
+    Một chút chút hôm nay ngày mai <br>
+    sẽ đủ KPI =)) 🌼
+  </div>
+  <div class="footer">💪✨</div>
+</div>
+
+<script>
+const flowers=["🌼","🌸","🌻","🌹","🌺"];
+for(let i=0;i<18;i++){
+  const f=document.createElement("div");
+  f.className="flower";
+  f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(5+Math.random()*6)+"s";
+  f.style.animationDelay=(-Math.random()*10)+"s";
+  document.body.appendChild(f);
+}
+
+for(let i=0;i<35;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.textContent="✨";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.fontSize=(10+Math.random()*18)+"px";
+  s.style.animationDelay=(Math.random()*2)+"s";
+  document.body.appendChild(s);
+}
+</script>
+  <audio id="bgMusic" loop>
+    <source src="babybixed.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+// Thử tự động phát
+window.addEventListener("load", () => {
+    music.volume = 0.5;
+    music.play().catch(() => {
+        // Trình duyệt chặn autoplay
+    });
+});
+
+// Chạm/click lần đầu để kích hoạt nhạc
+document.addEventListener("click", () => {
+    music.play().catch(() => {});
+}, { once: true });
+</script>
+</body>
+</html>
